@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { FormProvider, useForm } from "react-hook-form";
-import { AnimatePresence, motion } from "framer-motion";
+// import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, ArrowRight, Lock, ShieldCheck } from "lucide-react";
 import Card from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -42,7 +42,7 @@ export default function ApplyForm() {
   const { isAuthenticated } = useAuth();
   const [step, setStep] = useState(1);
   const location = useLocation();
-  const [direction, setDirection] = useState(1);
+  // const [direction, setDirection] = useState(1);
 
   const methods = useForm<ApplicationData>({
     mode: "onSubmit",
@@ -96,7 +96,7 @@ export default function ApplyForm() {
 
     if (!valid) return;
 
-    setDirection(1);
+    // setDirection(1);
 
     setStep((s) => {
       console.log("Moving to:", Math.min(s + 1, TOTAL_STEPS));
@@ -107,7 +107,7 @@ export default function ApplyForm() {
   };
 
   const goBack = () => {
-    setDirection(-1);
+    // setDirection(-1);
     setStep((s) => Math.max(s - 1, 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
@@ -117,8 +117,8 @@ export default function ApplyForm() {
 
     if (isAuthenticated) {
       try {
-        const res = await api.post("/applications/personal", data);
-
+        // const res = await api.post("/applications/personal", data);
+await api.post("/applications/personal", data);
         toast.success("Application submitted successfully!");
 
         localStorage.removeItem("pendingLoanApplication");
@@ -167,8 +167,8 @@ export default function ApplyForm() {
 
     const submitAfterLogin = async () => {
       try {
-        const res = await api.post("/applications/personal", data);
-
+        // const res = await api.post("/applications/personal", data);
+await api.post("/applications/personal", data);
         toast.success("Application submitted successfully!");
 
         localStorage.removeItem("pendingLoanApplication");
